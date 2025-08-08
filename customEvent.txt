@@ -1,0 +1,48 @@
+Recommended Built-In Custom Events
+🟢 Connection & Player Lifecycle
+Event	Payload	Description
+connect	{ id }	When a player connects to the server
+disconnect	{ reason }	When a player disconnects or times out
+joinRoom	{ roomId }	Request to join a room
+leaveRoom	{ roomId }	Leave current room
+playerReady	{}	Ready status (for lobby, loading screens)
+
+🎮 Game State & Sync
+Event	Payload	Description
+syncState	{ position, rotation, health, animation, ... }	Send or receive synced state from a player
+startGame	{}	Signal to start the match
+endGame	{ results }	Game over, show scoreboard
+updateStats	{ score, kills, deaths }	Player stat updates
+
+🧍 Movement & Controls
+Event	Payload	Description
+move	{ x, y }	Directional input or target position
+rotate	{ angle }	Rotation angle of player or turret
+jump	{}	Jump trigger (for platformers, etc.)
+sprint	{ isSprinting: true/false }	Toggle sprinting mode
+
+🔫 Combat & Actions
+Event	Payload	Description
+shoot	{ direction, weaponId }	Fire a bullet or weapon
+hit	{ targetId, damage }	Register a hit on another player
+castSpell	{ spellId, target }	Use a special ability or magic
+reload	{ weaponId }	Reload weapon
+die	{ killerId }	Trigger player death and cause
+
+🧰 Inventory & Interaction
+Event	Payload	Description
+pickupItem	{ itemId }	Pick up item from ground
+dropItem	{ itemId }	Drop item from inventory
+useItem	{ itemId }	Consume or use item (health pack, grenade)
+interact	{ objectId }	Trigger interaction (door, switch, chest)
+
+🗨️ Communication
+Event	Payload	Description
+chatMessage	{ text }	Send chat text to room or global
+emote	{ emoteId }	Trigger in-game emote or animation
+
+🔧 Developer / Debug Events
+Event	Payload	Description
+ping	{ timestamp }	Latency testing
+debug	{ data }	Dev tools: state logs, position reports, etc.
+log	{ level, message }	Client-side logs to be shown on server

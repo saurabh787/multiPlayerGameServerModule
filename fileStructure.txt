@@ -1,0 +1,30 @@
+gamenet/
+│
+├── lib/                    # Core library files
+│   ├── Server.js           # Main class that starts the server
+│   ├── Player.js           # Player wrapper for socket + state
+│   ├── Room.js             # Room logic and broadcasting
+│   ├── RoomManager.js      # Manages all rooms
+│   ├── EventManager.js     # Handles internal + custom events
+│   └── Transport/          # WebSocket (or Socket.IO) adapter
+│       └── WebSocketServer.js
+│
+├── examples/               # Example usage of the module
+│   ├── basic_server.js     # Simple server with logging
+│   ├── shooter_game.js     # Real example game server
+│
+├── test/                   # Unit and integration tests
+│   ├── server.test.js
+│   ├── player.test.js
+│   └── room.test.js
+│
+├── docs/                   # Markdown documentation
+│   ├── getting-started.md
+│   ├── api-reference.md
+│   └── custom-events.md
+│
+├── .gitignore              # Ignore node_modules, logs, etc.
+├── package.json            # NPM config (main, scripts, deps)
+├── README.md               # Main documentation
+├── index.js                # Entry point, exports createServer()
+└── LICENSE                 # Open-source license (MIT)
